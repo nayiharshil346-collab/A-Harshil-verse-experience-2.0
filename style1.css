@@ -3194,127 +3194,78 @@ textarea:focus{
 
 }
 
-
 /* =========================================================
-   HARSHIL VERSE 2.0 — MOBILE / TABLET RESPONSIVE LAYER
-   Added without changing the desktop visual direction.
+   PROJECT 02 — MOBILE SCREEN 5 LAYOUT + PERFORMANCE PATCH
+   Desktop rules above remain unchanged.
 ========================================================= */
-:root { color-scheme: dark; }
-html { min-height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  min-height: 100svh;
-  min-height: 100dvh;
-  height: auto;
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
-}
-button, input, textarea { font: inherit; }
-button { touch-action: manipulation; -webkit-appearance: none; appearance: none; }
-input, textarea { font-size: 16px; }
-canvas { max-width: 100%; }
-
-@media (max-width: 900px) {
-  .screen3, .screen4, .screen2 { padding: 24px; }
-  .s3-2, .s3-4, .s3-6 { font-size: clamp(34px, 6vw, 54px); }
-  .screen4Line1 { font-size: clamp(38px, 7vw, 58px); padding-inline: 16px; }
-  .screen4Line2 { font-size: clamp(17px, 3vw, 23px); padding-inline: 18px; letter-spacing: 1px; }
-}
-
 @media (max-width: 600px) {
-  body { width: 100%; overflow: hidden; }
-  .intro { width: min(90%, 440px); padding: 20px 4px calc(28px + env(safe-area-inset-bottom)); }
-  .small-text { font-size: 12px; line-height: 1.6; letter-spacing: 1.5px; margin-bottom: 16px; }
-  .intro h1, body > h1 { font-size: clamp(32px, 9vw, 43px); line-height: 1.15; margin: 0 0 28px; }
-  .input-box { width: 100%; padding: 15px 16px; margin-bottom: 22px; border-radius: 15px; }
-  .input-box input { min-height: 28px; font-size: 16px; }
-  button { min-height: 46px; padding: 13px 25px; font-size: 15px; }
-  .intro .signature { left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); width: 100%; text-align: center; font-size: 9px; letter-spacing: 2px; }
-
-  .screen2 { padding: 22px 18px; }
-  .line1 { font-size: clamp(15px, 4vw, 19px); letter-spacing: 1px; text-align: center; }
-  .line2 { max-width: 100%; padding-inline: 5px; font-size: clamp(30px, 8.5vw, 43px); line-height: 1.12; }
-  .name-wrapper { max-width: 100%; margin-top: 20px; }
-  #displayName { max-width: 92vw; overflow-wrap: anywhere; font-size: clamp(48px, 15vw, 76px); line-height: 1.2; padding: 8px; }
-  .loadingText { max-width: 90%; margin-top: 24px; font-size: 14px; line-height: 1.5; letter-spacing: 1px; text-align: center; }
-
-  .screen3 { padding: 20px 22px; }
-  .s3-line { width: 100%; max-width: 520px; padding-inline: 4px; }
-  .s3-1, .s3-3, .s3-5 { font-size: clamp(13px, 3.8vw, 17px); line-height: 1.5; letter-spacing: .6px; margin-bottom: 10px; }
-  .s3-2, .s3-4, .s3-6 { font-size: clamp(27px, 7.8vw, 39px); line-height: 1.12; margin-bottom: 28px; }
-  .ready, .lets { width: 100%; padding-inline: 12px; text-align: center; font-size: clamp(42px, 12vw, 60px); }
-
-  .screen4 { padding: 22px 18px calc(26px + env(safe-area-inset-bottom)); }
-  .screen4Line1 { width: 100%; font-size: clamp(34px, 9vw, 45px); line-height: 1.12; margin: 0; }
-  .screen4Line2 { max-width: 360px; font-size: clamp(15px, 4vw, 18px); line-height: 1.5; letter-spacing: .5px; margin: 14px 0 26px; }
-  .openLetter, .cinematic-btn { max-width: calc(100vw - 42px); padding: 14px 22px; font-size: 14px; white-space: normal; }
-  .birthdayGlow { width: min(85vw, 360px); height: min(85vw, 360px); }
-  .magic-stage { width: 100%; height: 100%; height: 100dvh; }
-  .butterfly-viewport { width: 100%; height: 100%; }
-  .envelope-wrapper { width: min(280px, calc(100vw - 54px)); height: 190px; }
-  .envelope-back { border-left-width: min(140px, 25vw); border-right-width: min(140px, 25vw); border-bottom-width: 95px; }
-  .envelope-cover { border-left-width: min(140px, 25vw); border-right-width: min(140px, 25vw); border-top-width: 100px; }
-  .letter-paper { left: 5%; width: 90%; max-width: 250px; padding: 15px; }
-  .envelope-wrapper.open .letter-paper { height: min(310px, 43dvh); bottom: -45px; transform: translateY(-100px); overflow-y: auto; }
-  .letter-content { line-height: 1.45; }
-  .letter-content h1 { font-size: 1.35rem; margin-bottom: 8px; }
-  .letter-content p { font-size: 14px; line-height: 1.5; }
-  .letter-content .signature { margin-top: 12px; margin-bottom: 0; font-size: 12px; }
-  .letter-nav-controls { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); width: calc(100% - 28px); max-width: 390px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; transform: translateX(-50%); z-index: 10002; }
-  .letter-nav-controls .nav-btn { min-height: 42px; padding: 9px 13px; font-size: 13px; }
-  #letter-counter { font-size: 13px; min-width: 42px; text-align: center; }
-
-  .screen5 { min-height: 100svh; min-height: 100dvh; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
-  .s5-content { min-height: 100svh; min-height: 100dvh; height: 100%; justify-content: center; padding: 70px 0 76px; }
-  .s5-intro { top: max(24px, env(safe-area-inset-top)); width: calc(100% - 32px); white-space: normal; font-size: clamp(15px, 4vw, 19px); line-height: 1.5; letter-spacing: 1px; }
-  .s5-birthday { top: 38%; padding: 0 10px; }
-  #s5HappyBirthday { width: 100%; font-size: clamp(34px, 10vw, 49px); line-height: 1.1; margin: 0 0 10px; letter-spacing: 1px; }
-  #s5Name { max-width: 100%; margin-top: 8px; }
-  #s5ReceiverName { max-width: 90vw; overflow-wrap: anywhere; font-size: clamp(48px, 15vw, 76px); line-height: 1.2; }
-  #s5Subtitle { max-width: 330px; padding: 0 12px; font-size: clamp(13px, 3.8vw, 16px); line-height: 1.5; }
-  .s5-final-message { top: 68%; width: calc(100% - 30px); left: 15px; padding: 0 8px; }
-  .s5-final-message p { font-size: clamp(14px, 4vw, 18px); line-height: 1.55; }
-  .about-btn { left: 50%; right: auto; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; font-size: 10px; padding: 10px 15px; letter-spacing: 1.5px; }
-
-  .about-overlay { overflow-y: auto; align-items: flex-start; padding: max(58px, env(safe-area-inset-top) + 42px) 14px max(24px, env(safe-area-inset-bottom)); }
-  .close-about { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 14px; width: 42px; height: 42px; min-height: 42px; padding: 0; font-size: 25px; }
-  .about-content { width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 0 20px; }
-  .about-title { font-size: clamp(20px, 6vw, 25px); letter-spacing: 3px; }
-  .about-line { margin-bottom: 18px; }
-  .developer-name { font-size: 30px; }
-  .developer-role { font-size: 12px; line-height: 1.5; margin-bottom: 20px; }
-  .developer-links { width: 100%; flex-wrap: wrap; gap: 18px !important; margin-bottom: 24px; }
-  .developer-links a { min-width: 82px; }
-  .developer-links a i { font-size: 22px; }
-  .developer-links a span { font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
-  .feedback-heading { font-size: 13px; letter-spacing: 2px; margin-bottom: 2px; }
-  .stars { gap: 8px !important; margin-bottom: 18px; }
-  .stars span { font-size: 30px; padding: 4px; }
-  .about-content textarea { height: 105px; padding: 13px; font-size: 16px; }
-  #sendFeedback { margin-top: 16px !important; min-height: 44px; }
+  .screen5 { min-height: 100svh; height: 100dvh; }
+  .s5-content { height: 100%; min-height: 100%; }
+  .s5-intro {
+    top: max(5%, env(safe-area-inset-top));
+    width: 90%; max-width: 360px; white-space: normal;
+    font-size: clamp(16px, 4.4vw, 20px); line-height: 1.35;
+    letter-spacing: 1.2px;
+  }
+  .s5-birthday {
+    top: 33%; left: 0; width: 100%; padding: 0 14px;
+    box-sizing: border-box;
+  }
+  #s5HappyBirthday {
+    font-size: clamp(39px, 10.5vw, 55px);
+    line-height: 1.12; max-width: 100%;
+  }
+  #s5Name {
+    margin-top: 10px; top: 0; max-width: 100%;
+    font-size: clamp(34px, 10vw, 52px);
+    letter-spacing: clamp(2px, 1vw, 4px);
+    line-height: 1.08; overflow-wrap: anywhere; word-break: normal;
+  }
+  .name-wrapper { width: 100%; max-width: 100%; margin-top: 10px; overflow: visible; }
+  .final-line { width: min(82vw, 360px); margin: 14px auto 0; }
+  #s5Subtitle {
+    margin: 12px 10px 0; max-width: 340px;
+    font-size: clamp(15px, 4.2vw, 18px); line-height: 1.35;
+  }
+  .s5-final-message {
+    top: 73%; left: 0; width: 100%; padding: 0 18px;
+    box-sizing: border-box; line-height: 1.3;
+  }
+  .s5-final-message p {
+    margin: 3px 0; font-size: clamp(15px, 4.1vw, 18px);
+    line-height: 1.3; letter-spacing: .5px;
+  }
+  .s5-final-message .s5-final-highlight {
+    margin-top: 5px; font-size: clamp(17px, 4.6vw, 20px);
+  }
+  .about-btn {
+    bottom: max(2.5%, env(safe-area-inset-bottom));
+    right: 50%; transform: translateX(50%);
+    padding: 11px 19px; font-size: 11px; white-space: nowrap;
+  }
+  #feedbackRoseParticles .feedback-rose-particle {
+    width: 5px; height: 5px;
+    box-shadow: 0 0 4px rgba(255,123,200,.55);
+    animation-duration: 10s !important;
+  }
 }
 
-@media (max-width: 360px) {
-  .screen4Line1 { font-size: 31px; }
-  .screen4Line2 { font-size: 14px; }
-  .letter-nav-controls { gap: 5px; }
-  .letter-nav-controls .nav-btn { padding: 8px 10px; font-size: 12px; }
-  .developer-links { gap: 10px !important; }
-}
-
-@media (max-height: 650px) and (max-width: 900px) {
-  .screen3 { padding-top: 10px; padding-bottom: 10px; }
-  .s3-2, .s3-4, .s3-6 { margin-bottom: 14px; }
-  .s5-birthday { top: 34%; }
-  .s5-final-message { top: 69%; }
-  .about-overlay { align-items: flex-start; }
-}
-
-@media (hover: none) and (pointer: coarse) {
-  button:hover { transform: none; box-shadow: none; }
-  .developer-links a:hover { transform: none; }
-  .stars span { min-width: 38px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 600px) and (max-height: 700px) {
+  .s5-birthday { top: 29%; }
+  .s5-final-message { top: 72%; }
+  #s5HappyBirthday { font-size: clamp(34px, 9vw, 46px); }
+  #s5Name { font-size: clamp(30px, 8.5vw, 43px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  #feedbackRoseParticles .feedback-rose-particle { animation: none !important; opacity: .22; }
+}
+@media (max-width: 600px) {
+  #s5Name { letter-spacing: 1.2px; }
+  #s5ReceiverName {
+    margin: 0; padding: 0; max-width: 100%;
+    font-size: clamp(32px, 9vw, 47px);
+    line-height: 1.08; letter-spacing: 1.2px;
+    overflow-wrap: anywhere; word-break: normal;
+  }
 }
