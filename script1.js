@@ -131,10 +131,7 @@ if (canvas) {
     }
   }
 
-  const isMobileDevice = window.matchMedia("(max-width: 600px)").matches;
-  const backgroundParticleCount = isMobileDevice ? 32 : 150;
-
-  for (let i = 0; i < backgroundParticleCount; i++) {
+  for (let i = 0; i < (window.matchMedia("(max-width: 600px)").matches ? 65 : 150); i++) {
     bgParticles.push(
       new Particle(
         Math.random() * canvas.width,
@@ -257,7 +254,7 @@ const canvas2 = document.getElementById('roseCanvas');
 if (canvas2) {
   const ctx = canvas2.getContext('2d');
   let particles = [];
-  const numParticles = 180;
+  const numParticles = window.matchMedia("(max-width: 600px)").matches ? 75 : 180;
 
   function resizeCanvas() {
     canvas2.width = window.innerWidth;
@@ -495,8 +492,8 @@ document.addEventListener('DOMContentLoaded', () => {
       magicCtx.save();
       magicCtx.globalAlpha = Math.max(0, this.alpha);
       magicCtx.fillStyle = this.color;
-      magicCtx.shadowBlur = window.matchMedia("(max-width: 600px)").matches ? 0 : 8;
-      if (!window.matchMedia("(max-width: 600px)").matches) magicCtx.shadowColor = this.color;
+      magicCtx.shadowBlur = 8;
+      magicCtx.shadowColor = this.color;
       magicCtx.beginPath();
       magicCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       magicCtx.fill();
@@ -782,7 +779,7 @@ function createFeedbackRoseParticles() {
     // Prevent duplicate particles
     container.innerHTML = "";
 
-    const particleCount = window.matchMedia("(max-width: 600px)").matches ? 24 : 95;
+    const particleCount = 95;
 
     for (let i = 0; i < particleCount; i++) {
 
@@ -1494,3 +1491,4 @@ if (sendFeedback) {
   }
 
 })
+
