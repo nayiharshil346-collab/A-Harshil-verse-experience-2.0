@@ -131,7 +131,7 @@ if (canvas) {
     }
   }
 
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < (window.matchMedia("(max-width: 600px)").matches ? 65 : 150); i++) {
     bgParticles.push(
       new Particle(
         Math.random() * canvas.width,
@@ -254,7 +254,7 @@ const canvas2 = document.getElementById('roseCanvas');
 if (canvas2) {
   const ctx = canvas2.getContext('2d');
   let particles = [];
-  const numParticles = 180;
+  const numParticles = window.matchMedia("(max-width: 600px)").matches ? 75 : 180;
 
   function resizeCanvas() {
     canvas2.width = window.innerWidth;
